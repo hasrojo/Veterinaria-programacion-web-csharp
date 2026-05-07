@@ -89,5 +89,4 @@ Sin este archivo, la API no tendra la base de datos necesaria para consultar ni 
 ## Observaciones
 
 - El repositorio incluye el codigo fuente y el script SQL necesarios para ejecutar el proyecto.
-- El archivo PDF de la consigna no se incluye porque no forma parte del codigo del sistema.
 - El proyecto conserva su estructura original de desarrollo en Visual Studio.
