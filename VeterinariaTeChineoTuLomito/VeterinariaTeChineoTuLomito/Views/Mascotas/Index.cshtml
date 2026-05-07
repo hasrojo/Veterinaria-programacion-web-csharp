@@ -1,0 +1,99 @@
+﻿@model IEnumerable<VeterinariaTeChineoTuLomito.Models.Mascota>
+
+@{
+    ViewData["Title"] = "Listado de mascotas";
+    var cr = new System.Globalization.CultureInfo("es-CR");
+}
+
+@* diccionario que viene del controller: clave = cédula del dueño, valor = Cliente *@
+@{
+    var dueños = ViewBag.ClientesPorCedula as System.Collections.Generic.Dictionary<int, VeterinariaTeChineoTuLomito.Models.Cliente>;
+}
+
+
+<h1>Listado de mascotas</h1>
+
+<p>
+    <a asp-action="Create">Crear nuevo registro</a>
+</p>
+<p>
+    <a asp-action="Buscar">Buscar mascota</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            @* id propio de la mascota *@
+            <th>@Html.DisplayNameFor(model => model.IdMascota)</th>
+
+            @* cédula del dueño que viene en Mascota *@
+            <th>@Html.DisplayNameFor(model => model.CedulaDueno)</th>
+
+            @* nombre del dueño  *@
+            <th>@Html.DisplayNameFor(model => model.NombreMascota)</th>
+
+            @* columnas propias de la mascota *@
+            <th>@Html.DisplayNameFor(model => model.Especie)</th>
+            <th>@Html.DisplayNameFor(model => model.Raza)</th>
+            <th>@Html.DisplayNameFor(model => model.Edad)</th>
+            <th>@Html.DisplayNameFor(model => model.Color)</th>
+            <th>@Html.DisplayNameFor(model => model.UltimaFechaAtencion)</th>
+
+            @* columnas que muestra desde cliente (solo lectura) *@
+            <th>Nombre del dueño</th>
+            <th>Teléfono del dueño</th>
+
+            @* columna de acciones *@
+            <th></th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                @* ID propio de la mascota *@
+                <td>@Html.DisplayFor(modelItem => item.IdMascota)</td>
+
+                @* Cédula del dueño (viene en Mascota) *@
+                <td>@Html.DisplayFor(modelItem => item.CedulaDueno)</td>
+
+                @* Nombre del dueño (viene en Mascota) *@
+                <td>@Html.DisplayFor(modelItem => item.NombreMascota)</td>
+
+                @* Datos propios de la mascota *@
+                <td>@Html.DisplayFor(modelItem => item.Especie)</td>
+                <td>@Html.DisplayFor(modelItem => item.Raza)</td>
+                <td>@Html.DisplayFor(modelItem => item.Edad)</td>
+                <td>@Html.DisplayFor(modelItem => item.Color)</td>
+                <td>
+                    @(item.UltimaFechaAtencion.HasValue
+                                    ? item.UltimaFechaAtencion.Value.ToString("dd MMM yyyy", cr)
+                                    : "—")
+            </td>
+
+                @* Obtenemos el dueño desde el diccionario que trajo el controller *@
+            @{
+                    VeterinariaTeChineoTuLomito.Models.Cliente dueno = null;
+                    if (dueños != null && dueños.ContainsKey(item.CedulaDueno))
+                    {
+                        dueno = dueños[item.CedulaDueno];
+                    }
+                }
+
+                @* Muestra datos del dueño (SOLO LECTURA) tomados de Cliente *@
+                <td>@(dueno != null ? dueno.NombreCompleto : "—")</td>
+                <td>@(dueno != null ? dueno.Telefono : "—")</td>
+
+                @* manda IdMascota *@
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdMascota">Editar registro</a> |
+                    <a asp-action="Details" asp-route-id="@item.IdMascota">Leer detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdMascota">Borrar registro</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

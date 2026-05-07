@@ -1,0 +1,411 @@
+﻿@{
+    //titulo de la página
+    ViewData["Title"] = "Inicio";
+}
+
+<style>
+    /*paleta de colores: celeste, verde menta y blanco */
+    body {
+        background-color: #f6fffa;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #d4f5ec 0%, #f0faff 100%);
+        border-radius: 1rem;
+        padding: 3rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+        /*huellas decorativas */
+        .hero::before,
+        .hero::after {
+            content: "🐾";
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.15;
+        }
+
+        .hero::before {
+            top: 20px;
+            left: 30px;
+        }
+
+        .hero::after {
+            bottom: 20px;
+            right: 30px;
+        }
+
+    .section-title {
+        font-weight: 700;
+        letter-spacing: .3px;
+        color: #036666;
+    }
+
+    .badge-soft {
+        background: #c2f0e3;
+        color: #004d40;
+        border-radius: 9999px;
+        font-weight: 600;
+        padding: .35rem .75rem;
+    }
+
+    .card-soft {
+        border: 1px solid #cdeae1;
+        transition: transform .15s ease, box-shadow .15s ease;
+        background-color: #ffffff;
+    }
+
+        .card-soft:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+        }
+
+    .contact-card a {
+        text-decoration: none;
+        color: #027373;
+    }
+
+        .contact-card a:hover {
+            color: #014f4f;
+        }
+
+    .footer-note {
+        font-size: .9rem;
+        color: #4b5563;
+    }
+
+    /*botones  */
+    .btn-primary {
+        background-color: #27ae60;
+        border-color: #27ae60;
+    }
+
+        .btn-primary:hover {
+            background-color: #219150;
+            border-color: #219150;
+        }
+
+    .btn-outline-primary {
+        color: #27ae60;
+        border-color: #27ae60;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #27ae60;
+            color: #fff;
+        }
+
+    /*iconos en títulos */
+    .paw-icon::before {
+        content: "🐾 ";
+    }
+
+    .card-body ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+        .card-body ul li::before {
+            content: "🐾 ";
+            color: #036666;
+        }
+
+
+
+
+
+    .grid .card:hover {
+        transform: translateY(-3px);
+    }
+
+    /* ===animaciones para portada === */
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+
+    }
+
+    @@keyframes slideUp {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    }
+
+    @@keyframes pop {
+        0%
+
+    {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98)
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(0) scale(1.01)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+
+    }
+
+    .hero h1 {
+        opacity: 0;
+        animation: fadeIn .8s ease-out .1s forwards;
+    }
+
+    .hero p {
+        opacity: 0;
+        animation: slideUp .8s ease-out .25s forwards;
+    }
+
+    .grid .card {
+        opacity: 0;
+        transform: translateY(10px) scale(.98);
+        animation: pop .6s ease-out forwards;
+    }
+
+        .grid .card:nth-child(1) {
+            animation-delay: .12s
+        }
+
+        .grid .card:nth-child(2) {
+            animation-delay: .18s
+        }
+
+        .grid .card:nth-child(3) {
+            animation-delay: .24s
+        }
+
+        .grid .card:nth-child(4) {
+            animation-delay: .30s
+        }
+
+        .grid .card:nth-child(5) {
+            animation-delay: .36s
+        }
+
+        .grid .card:nth-child(6) {
+            animation-delay: .42s
+        }
+
+    @@media (prefers-reduced-motion: reduce)
+    .hero h1, .hero p, .grid .card
+
+    {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    }
+</style>
+
+
+<div class="container py-4">
+
+    @{
+        //sección de bienvenida principal
+    }
+    <div class="hero text-center mb-5">
+        <span class="badge-soft">Veterinaria Te Chineo Tu Lomito</span>
+        <h1 class="display-5 fw-bold mt-3">Bienvenido a nuestra clínica veterinaria</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 720px;">
+            Cuidamos a su mascota con atención integral y amor. Consultas, vacunas,
+            cirugías, grooming y mucho más.
+        </p>
+        <div class="d-flex justify-content-center gap-2 mt-3">
+            <a class="btn btn-primary" asp-controller="Procedimientos" asp-action="Index">Ver procedimientos</a>
+            <a class="btn btn-outline-primary" asp-controller="Clientes" asp-action="Create">Registrar cliente</a>
+        </div>
+    </div>
+
+    @{
+        //bloque con misión, visión y valores
+    }
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card card-soft h-100">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-2">Nuestra misión</h5>
+                    <p class="mb-0 text-muted">
+                        Brindar atención veterinaria integral, ética y profesional,
+                        priorizando el bienestar animal y la confianza de cada familia.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-soft h-100">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-2">Nuestra visión</h5>
+                    <p class="mb-0 text-muted">
+                        Ser la clínica de referencia por calidad, innovación y empatía,
+                        ofreciendo salud y felicidad a las mascotas.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card card-soft h-100">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-2">Nuestros valores</h5>
+                    <ul class="mb-0 text-muted ps-3">
+                        <li>Amor por los animales</li>
+                        <li>Responsabilidad</li>
+                        <li>Transparencia</li>
+                        <li>Vocación de servicio</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @{
+        //bloque de servicios destacados
+    }
+    <div class="mb-5">
+        <h4 class="section-title paw-icon mb-3">Nuestros servicios destacados</h4>
+        <div class="row g-4 grid">
+            <!-- "grid" activa las animaciones de las tarjetas -->
+            <!-- Clientes -->
+            <div class="col-md-3">
+                <div class="card card-soft h-100">
+                    <div class="card-body text-center">
+                        <h6 class="fw-semibold mb-1">Clientes</h6>
+                        <p class="text-muted mb-2">Crear, leer, actualizar, buscar, y eliminar clientes.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-controller="Clientes" asp-action="Create" class="btn btn-outline-primary btn-sm">Crear</a>
+                            <a asp-controller="Clientes" asp-action="Index" class="btn btn-outline-primary btn-sm">Listado</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empleados -->
+            <div class="col-md-3">
+                <div class="card card-soft h-100">
+                    <div class="card-body text-center">
+                        <h6 class="fw-semibold mb-1">Empleados</h6>
+                        <p class="text-muted mb-2">Alta, edición y control del personal.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-controller="Empleados" asp-action="Create" class="btn btn-outline-primary btn-sm">Crear</a>
+                            <a asp-controller="Empleados" asp-action="Index" class="btn btn-outline-primary btn-sm">Listado</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mascotas -->
+            <div class="col-md-3">
+                <div class="card card-soft h-100">
+                    <div class="card-body text-center">
+                        <h6 class="fw-semibold mb-1">Mascotas</h6>
+                        <p class="text-muted mb-2">Ficha, contacto del dueño y últimas atenciones.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-controller="Mascotas" asp-action="Create" class="btn btn-outline-primary btn-sm">Crear</a>
+                            <a asp-controller="Mascotas" asp-action="Index" class="btn btn-outline-primary btn-sm">Listado</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Procedimientos -->
+            <div class="col-md-3">
+                <div class="card card-soft h-100">
+                    <div class="card-body text-center">
+                        <h6 class="fw-semibold mb-1">Procedimientos</h6>
+                        <p class="text-muted mb-2">Consultas, cirugías, grooming y vacunas.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a asp-controller="Procedimientos" asp-action="Create" class="btn btn-outline-primary btn-sm">Nuevo</a>
+                            <a asp-controller="Procedimientos" asp-action="Index" class="btn btn-outline-primary btn-sm">Listado</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @{
+        //bloque contacto, horario y ubicación
+    }
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+            <div class="card card-soft h-100 contact-card">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-3">Contáctenos</h5>
+                    <p class="mb-2"><strong>Teléfono:</strong> <a href="tel:+50622223333">+506 2222-3333</a></p>
+                    <p class="mb-2"><strong>WhatsApp:</strong> <a href="https://wa.me/50688887777" target="_blank">+506 8555-9066</a></p>
+                    <p class="mb-2"><strong>Administrador general:</strong> Héctor Andrés Arrieta Sancho</p>
+                    <p class="mb-0"><strong>Email:</strong> <a href="mailto:hasrojo@gmail.com">hasrojo@gmail.com</a></p>
+                </div>
+                <div class="card-footer bg-white">
+                    <a class="btn btn-outline-primary w-100" asp-controller="Clientes" asp-action="Create">
+                        Registrar nuevo cliente
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-4">
+            <div class="card card-soft h-100">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-3">Horario</h5>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li><strong>Lun–Vie:</strong> 8:00 a.m. – 6:00 p.m.</li>
+                        <li><strong>Sábado:</strong> 9:00 a.m. – 2:00 p.m.</li>
+                        <li><strong>Domingos y feriados:</strong> Cerrado</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-white">
+                    <a class="btn btn-outline-primary w-100" asp-controller="Procedimientos" asp-action="Create">
+                        Agendar procedimiento
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card card-soft h-100">
+                <div class="card-body">
+                    <h5 class="section-title paw-icon mb-3">Ubicación</h5>
+                    <p class="text-muted mb-2">Mercedes Norte, Heredia, Costa Rica</p>
+                    <a class="btn btn-primary w-100" target="_blank"
+                       href="https://maps.google.com/?q=Heredia+Mercedes+Norte">
+                        Ver en Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @{
+        //pie de página
+    }
+    <div class="text-center mt-5 footer-note">
+        © @DateTime.Now.Year – Veterinaria Te Chineo Tu Lomito 🐾
+    </div>
+</div>
+
+

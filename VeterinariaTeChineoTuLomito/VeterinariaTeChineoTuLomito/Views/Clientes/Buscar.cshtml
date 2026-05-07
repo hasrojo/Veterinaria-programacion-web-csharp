@@ -1,0 +1,74 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Cliente
+
+@{
+    ViewData["Title"] = "Buscar";
+}
+
+<h1>Buscar cliente</h1>
+
+<form asp-action="Buscar" method="post">
+    <div class="form-group">
+        <label asp-for="Identificacion" class="control-label"></label>
+        <input asp-for="Identificacion" class="form-control" />
+        <span asp-validation-for="Identificacion" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</form>
+
+<hr />
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="alert alert-warning">@ViewBag.Mensaje</div>
+}
+
+@if (Model != null)
+{
+    <h4>Resultado</h4>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="NombreCompleto"></label>
+                <input asp-for="NombreCompleto" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Provincia"></label>
+                <input asp-for="Provincia" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Canton"></label>
+                <input asp-for="Canton" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Distrito"></label>
+                <input asp-for="Distrito" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="DireccionExacta"></label>
+                <input asp-for="DireccionExacta" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefono"></label>
+                <input asp-for="Telefono" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="PreferenciaContacto"></label>
+                <input asp-for="PreferenciaContacto" class="form-control" readonly />
+            </div>
+
+            <div class="mt-3">
+                <a asp-action="Details" asp-route-id="@Model.Identificacion" class="btn btn-info">Detalles</a>
+                <a asp-action="Edit" asp-route-id="@Model.Identificacion" class="btn btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@Model.Identificacion" class="btn btn-danger">Eliminar</a>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

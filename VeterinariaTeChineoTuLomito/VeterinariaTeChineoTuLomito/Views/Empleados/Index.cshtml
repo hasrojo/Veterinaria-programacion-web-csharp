@@ -1,0 +1,77 @@
+﻿@model IEnumerable<VeterinariaTeChineoTuLomito.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Listado de empleados";
+}
+
+<h1>Listado de empleados</h1>
+
+<p>
+    <a asp-action="Create">Crear nuevo registro</a>
+</p>
+<p>
+    <a asp-action="Buscar">Buscar empleado</a>
+</p>
+
+@{
+    //configura formato de moneda costarricense
+    var cr = new System.Globalization.CultureInfo("es-CR");
+    cr.NumberFormat.CurrencySymbol = "¢";
+}
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Cedula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaNacimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaIngreso)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SalarioDia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaRetiro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TipoEmpleado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cedula)
+            </td>
+            <td>
+                    @(item.FechaNacimiento.ToString("dd MMM yyyy", cr))
+                </td>
+            <td>
+                    @(item.FechaIngreso.ToString("dd MMM yyyy", cr))
+                </td>
+            <td>
+                    @String.Format(cr, "{0:C0}", item.SalarioDia)
+                </td>
+            <td>
+                    @(item.FechaRetiro.HasValue? item.FechaRetiro.Value.ToString("dd MMM yyyy", cr) : "—")
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TipoEmpleado)
+            </td>
+            <td>
+                    @Html.ActionLink("Editar registro", "Edit", new { id = item.Cedula }) |
+                    @Html.ActionLink("Leer detalles", "Details", new { id = item.Cedula }) |
+                    @Html.ActionLink("Borrar registro", "Delete", new { id = item.Cedula })
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

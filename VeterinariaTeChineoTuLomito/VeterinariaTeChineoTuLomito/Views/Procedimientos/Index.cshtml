@@ -1,0 +1,86 @@
+﻿@model IEnumerable<VeterinariaTeChineoTuLomito.Models.Procedimiento>
+
+@{
+    ViewData["Title"] = "Listado de procedimientos";
+    var cr = new System.Globalization.CultureInfo("es-CR");
+    cr.NumberFormat.CurrencySymbol = "¢"; // mostrar formato colones 
+}
+
+<h1>Listado de procedimientos</h1>
+
+<p>
+    <a asp-action="Create">Crear nuevo registro</a>
+</p>
+<p>
+    <a asp-action="Buscar">Buscar procedimiento</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdProcedimiento)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdDueno)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreMascota)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tipo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Incluye)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaProgramada)
+            </th>
+            <th>Precio sin IVA</th>
+            <th>IVA (13%)</th>
+            <th>Precio con IVA</th>
+            <th>
+                @Html.DisplayNameFor(model => model.Estado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdProcedimiento)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdDueno)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreMascota)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tipo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Incluye)
+            </td>
+                <td>@item.FechaProgramada.ToString("yyyy-MM-dd")</td>
+                @{
+                    //calcula precio sin iva e iva solo para mostrar (calculo inverso porque toma el precio con IVA))
+                    var baseSinIva = Math.Round(item.Precio / 1.13m, 2, MidpointRounding.AwayFromZero);
+                    var iva = Math.Round(item.Precio - baseSinIva, 2, MidpointRounding.AwayFromZero);
+                }
+                <td>@baseSinIva.ToString("C0", cr)</td>
+                <td>@iva.ToString("C0", cr)</td>
+                <td>@item.Precio.ToString("C0", cr)</td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Estado)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.IdProcedimiento">Editar registro</a> |
+                    <a asp-action="Details" asp-route-id="@item.IdProcedimiento">Leer detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.IdProcedimiento">Borrar registro</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

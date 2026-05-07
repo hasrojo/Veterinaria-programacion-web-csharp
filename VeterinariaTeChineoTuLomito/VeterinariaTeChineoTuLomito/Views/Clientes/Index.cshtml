@@ -1,0 +1,81 @@
+﻿@model IEnumerable<VeterinariaTeChineoTuLomito.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Listado de clientes";
+}
+
+<h1>Listado de clientes</h1>
+
+<p>
+    <a asp-action="Create">Crear nuevo registro</a>
+</p>
+<p>
+    <a asp-action="Buscar">Buscar cliente</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Identificacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreCompleto)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Provincia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Canton)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Distrito)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DireccionExacta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Telefono)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PreferenciaContacto)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Identificacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NombreCompleto)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Provincia)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Canton)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Distrito)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DireccionExacta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Telefono)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PreferenciaContacto)
+            </td>
+            <td>
+                    <a asp-action="Edit" asp-route-id="@item.Identificacion">Editar registro</a> |
+                    <a asp-action="Details" asp-route-id="@item.Identificacion">Leer detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Identificacion">Borrar registro</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

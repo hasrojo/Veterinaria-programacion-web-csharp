@@ -1,0 +1,137 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Procedimiento
+@{
+    ViewData["Title"] = "Buscar";
+    var cr = new System.Globalization.CultureInfo("es-CR");
+}
+
+<h1>Buscar procedimiento</h1>
+
+@* busca por cédula del dueño  *@
+<form asp-action="BuscarPorCedula" method="post" class="mb-3">
+    <div class="form-group">
+        <label for="idDueno">Cédula del dueño</label>
+        <input type="text" name="idDueno" id="idDueno" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Buscar por cédula del dueño</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</form>
+
+<hr />
+
+@*  busca por ID de procedimiento  *@
+<form asp-action="Buscar" method="post" class="mb-3">
+    <div class="form-group">
+        <label asp-for="IdProcedimiento" class="control-label"></label>
+        <input asp-for="IdProcedimiento" class="form-control" />
+        <span asp-validation-for="IdProcedimiento" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-success">Buscar por ID de procedimiento</button>
+</form>
+
+<hr />
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="alert alert-warning">@ViewBag.Mensaje</div>
+}
+
+@* LISTA DE RESULTADOS POR CÉDULA (ViewBag.Resultados)  *@
+@{
+    var lista = ViewBag.Resultados as List<VeterinariaTeChineoTuLomito.Models.Procedimiento>;
+}
+@if (lista != null && lista.Count > 0)
+{
+    <h4>Resultados (todos los procedimientos del cliente)</h4>
+
+    <div class="mb-3">
+        <strong>Cliente:</strong> @(ViewBag.Cliente != null ? ViewBag.Cliente.NombreCompleto : "—")<br />
+        <strong>Teléfono:</strong> @(ViewBag.Cliente != null ? ViewBag.Cliente.Telefono : "—")<br />
+        <strong>Preferencia de contacto:</strong> @(ViewBag.Cliente != null ? ViewBag.Cliente.PreferenciaContacto : "—")
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.IdProcedimiento)</th>
+                <th>@Html.DisplayNameFor(m => m.IdDueno)</th>
+                <th>@Html.DisplayNameFor(m => m.NombreMascota)</th>
+                <th>@Html.DisplayNameFor(m => m.Tipo)</th>
+                <th>@Html.DisplayNameFor(m => m.Incluye)</th>
+                <th>@Html.DisplayNameFor(m => m.FechaProgramada)</th>
+                <th>@Html.DisplayNameFor(m => m.Precio)</th>
+                <th>@Html.DisplayNameFor(m => m.Estado)</th>
+                <th style="width:220px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in lista)
+            {
+                <tr>
+                    <td>@p.IdProcedimiento</td>
+                    <td>@p.IdDueno</td>
+                    <td>@p.NombreMascota</td>
+                    <td>@p.Tipo</td>
+                    <td>@p.Incluye</td>
+                    <td>@p.FechaProgramada.ToString("yyyy-MM-dd")</td>
+                    <td>@p.Precio.ToString("C", cr)</td>
+                    <td>@p.Estado</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@p.IdProcedimiento">Detalles</a>
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@p.IdProcedimiento">Editar</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@p.IdProcedimiento">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@* RESULTADO ÚNICO POR ID (Model)  *@
+@if (Model != null && (lista == null || lista.Count == 0))
+{
+    <h4>Resultado</h4>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="IdDueno"></label>
+                <input asp-for="IdDueno" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="NombreMascota"></label>
+                <input asp-for="NombreMascota" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Tipo"></label>
+                <input asp-for="Tipo" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Incluye"></label>
+                <input asp-for="Incluye" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Precio"></label>
+                <input asp-for="Precio" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado"></label>
+                <input asp-for="Estado" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaProgramada"></label>
+                <input asp-for="FechaProgramada" class="form-control" readonly />
+            </div>
+
+            <div class="mt-3">
+                <a asp-action="Details" asp-route-id="@Model.IdProcedimiento" class="btn btn-info">Detalles</a>
+                <a asp-action="Edit" asp-route-id="@Model.IdProcedimiento" class="btn btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@Model.IdProcedimiento" class="btn btn-danger">Eliminar</a>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

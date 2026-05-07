@@ -1,0 +1,42 @@
+﻿@*@model VeterinariaTeChineoTuLomito.Models.Reporte*@
+@model IEnumerable<VeterinariaTeChineoTuLomito.Models.Reporte>
+
+
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Próximas vacunas (lunes a viernes de la próxima semana)</h1>
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="alert alert-info">@ViewBag.Mensaje</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>cédula del cliente</th>
+            <th>nombre del cliente</th>
+            <th>nombre de la mascota</th>
+            <th>tipo</th>
+            <th>detalle</th>
+            <th>fecha de cita</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Cliente?.Identificacion</td>
+                <td>@r.Cliente?.NombreCompleto</td>
+                <td>@r.Mascota?.NombreMascota</td>
+                <td>@r.Procedimiento?.Tipo</td>
+                <td>@r.Procedimiento?.Incluye</td>
+                <td>@r.FechaVacunacion.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

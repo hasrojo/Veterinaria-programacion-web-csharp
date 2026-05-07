@@ -1,0 +1,78 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Procedimiento
+
+@{
+    ViewData["Title"] = "Details";
+    var cr = new System.Globalization.CultureInfo("es-CR");
+    cr.NumberFormat.CurrencySymbol = "¢";
+}
+
+
+<h1>Leer</h1>
+
+<div>
+    <h4>Procedimiento</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IdProcedimiento)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IdProcedimiento)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IdDueno)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IdDueno)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.NombreMascota)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.NombreMascota)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Tipo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Tipo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Incluye)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Incluye)
+        </dd>
+        @{
+            //calcula precio sin iva e iva solo para mostrar
+            var baseSinIva = Math.Round(Model.Precio / 1.13m, 2, MidpointRounding.AwayFromZero);
+            var iva = Math.Round(Model.Precio - baseSinIva, 2, MidpointRounding.AwayFromZero);
+        }
+
+        <dt class="col-sm-2">Precio sin IVA</dt>
+        <dd class="col-sm-10">@baseSinIva.ToString("C0", cr)</dd>
+
+        <dt class="col-sm-2">IVA (13%)</dt>
+        <dd class="col-sm-10">@iva.ToString("C0", cr)</dd>
+
+        <dt class="col-sm-2">Precio con IVA</dt>
+        <dd class="col-sm-10">@Model.Precio.ToString("C0", cr)</dd>
+
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Estado)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaProgramada)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.FechaProgramada.ToString("yyyy-MM-dd") <!-- muestra fecha de cita -->
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Editar", "Edit", new { id = Model.IdProcedimiento }) |
+    <a asp-action="Index">Volver al listado</a>
+</div>

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeterinariaTeChineoTuLomito", "VeterinariaTeChineoTuLomito\VeterinariaTeChineoTuLomito.csproj", "{9E004268-8A28-405B-AEC0-CD8C2C283388}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VeterinariaWebApi", "VeterinariaWebApi\VeterinariaWebApi.csproj", "{7027594D-6A3E-4210-80EF-7C2BC681606D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9E004268-8A28-405B-AEC0-CD8C2C283388}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E004268-8A28-405B-AEC0-CD8C2C283388}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E004268-8A28-405B-AEC0-CD8C2C283388}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E004268-8A28-405B-AEC0-CD8C2C283388}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7027594D-6A3E-4210-80EF-7C2BC681606D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7027594D-6A3E-4210-80EF-7C2BC681606D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7027594D-6A3E-4210-80EF-7C2BC681606D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7027594D-6A3E-4210-80EF-7C2BC681606D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D3D78370-87B6-455A-BD75-36D3160133F3}
+	EndGlobalSection
+EndGlobal

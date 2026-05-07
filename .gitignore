@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# .NET build output
+bin/
+obj/
+
+# Logs
+*.log
+
+# OS files
+Thumbs.db
+Desktop.ini

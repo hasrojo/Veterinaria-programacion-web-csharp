@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\Cliente.cs" Link="Models\Cliente.cs" />
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\Empleado.cs" Link="Models\Empleado.cs" />
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\ErrorViewModel.cs" Link="Models\ErrorViewModel.cs" />
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\Mascota.cs" Link="Models\Mascota.cs" />
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\Procedimiento.cs" Link="Models\Procedimiento.cs" />
+    <Compile Include="..\VeterinariaTeChineoTuLomito\Models\Reporte.cs" Link="Models\Reporte.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.22" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.22">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+</Project>

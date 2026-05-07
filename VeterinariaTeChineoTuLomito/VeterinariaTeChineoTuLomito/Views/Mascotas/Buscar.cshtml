@@ -1,0 +1,158 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Mascota
+@{
+    ViewData["Title"] = "Buscar";
+}
+
+<h1>Buscar mascota</h1>
+
+<form asp-action="Buscar" method="post">
+    <div class="form-group">
+        <label asp-for="CedulaDueno" class="control-label"></label>
+        <input asp-for="CedulaDueno" class="form-control" />
+        <span asp-validation-for="CedulaDueno" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+</form>
+
+<hr />
+
+@* formulario para buscar por id de mascota *@
+<form asp-action="BuscarPorId" method="post">
+    <div class="form-group">
+        <label for="idMascota">ID de la mascota</label>
+        <input type="number" name="idMascota" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Buscar por ID de mascota</button>
+</form>
+
+
+<hr />
+
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+{
+    <div class="alert alert-warning">@ViewBag.Mensaje</div>
+}
+
+@* --- LISTA DE RESULTADOS POR CÉDULA (ViewBag.Resultados) --- *@
+@{
+    var lista = ViewBag.Resultados as List<VeterinariaTeChineoTuLomito.Models.Mascota>;
+}
+@if (lista != null && lista.Count > 0)
+{
+    <h4>Resultado (todas las mascotas del dueño)</h4>
+
+    <div class="mb-3">
+        <strong>Dueño:</strong>
+        @(ViewBag.Cliente != null ? ViewBag.Cliente.NombreCompleto : "—")<br />
+        <strong>Teléfono:</strong>
+        @(ViewBag.Cliente != null ? ViewBag.Cliente.Telefono : "—")<br />
+        <strong>Preferencia de contacto:</strong>
+        @(ViewBag.Cliente != null ? ViewBag.Cliente.PreferenciaContacto : "—")
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID mascota</th>
+                <th>Nombre mascota</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Color</th>
+                <th>Última atención</th>
+                <th style="width:220px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in lista)
+            {
+                <tr>
+                    <td>@m.IdMascota</td>
+                    <td>@m.NombreMascota</td>
+                    <td>@m.Especie</td>
+                    <td>@m.Raza</td>
+                    <td>@m.Edad</td>
+                    <td>@m.Color</td>
+                    <td>@(m.UltimaFechaAtencion.HasValue? m.UltimaFechaAtencion.Value.ToString("dd MMM yyyy") : "—")</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@m.IdMascota">Detalles</a>
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@m.IdMascota">Editar</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@m.IdMascota">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
+@if (Model != null)
+{
+    <h4>Resultado</h4>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="NombreMascota"></label>
+                <input asp-for="NombreMascota" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Especie"></label>
+                <input asp-for="Especie" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Raza"></label>
+                <input asp-for="Raza" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Edad"></label>
+                <input asp-for="Edad" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="Color"></label>
+                <input asp-for="Color" class="form-control" readonly />
+            </div>
+            <div class="form-group">
+                <label asp-for="UltimaFechaAtencion"></label>
+                <input asp-for="UltimaFechaAtencion" class="form-control" readonly />
+            </div>
+
+              @* muestra el teléfono del dueño obtenido desde el objeto cliente *@
+            
+            <div class="form-group">
+                <label>Teléfono del dueño</label>
+                <input class="form-control" value="@(ViewBag.Cliente != null ? ViewBag.Cliente.Telefono : "—")" readonly />
+            </div>
+
+
+            @* muestra el nombre completo del dueño obtenido desde el objeto cliente *@
+            
+            <div class="form-group">
+                <label>Nombre del dueño</label>
+                <input class="form-control" value="@(ViewBag.Cliente != null ? ViewBag.Cliente.NombreCompleto : "—")" readonly />
+            </div>
+
+            @* muestra la preferencia de contacto del dueño (del objeto cliente) *@
+
+            <div class="form-group">
+                <label>Preferencia de contacto del dueño</label>
+                <input class="form-control" value="@(ViewBag.Cliente != null ? ViewBag.Cliente.PreferenciaContacto : "—")" readonly />
+            </div>
+
+            <div class="mt-3">
+                <a asp-action="Details" asp-route-id="@Model.IdMascota" class="btn btn-info">Detalles</a>
+                <a asp-action="Edit" asp-route-id="@Model.IdMascota" class="btn btn-warning">Editar</a>
+                <a asp-action="Delete" asp-route-id="@Model.IdMascota" class="btn btn-danger">Eliminar</a>
+            </div>
+
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

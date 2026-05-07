@@ -1,0 +1,296 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Procedimiento
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Crear</h1>
+
+<h4>Procedimiento</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label class="control-label">Id del procedimiento</label>
+                <!-- ESTE input SOLO MUESTRA EL ID, NO SE ENVÍA AL SERVIDOR -->
+                <input class="form-control" value="@Model.IdProcedimiento" readonly />
+                <small class="form-text text-muted">id sugerido (solo informativo, la base de datos genera el real)</small>
+            </div>
+
+            <!-- ESTE campo oculto sí se envía y siempre va en 0 -->
+            <input type="hidden" asp-for="IdProcedimiento" value="0" />
+
+            <div class="form-group">
+                <label asp-for="IdDueno" class="control-label"></label>
+                <input asp-for="IdDueno" class="form-control" />
+                <span asp-validation-for="IdDueno" class="text-danger"></span>
+                <!-- alerta dinámica debajo de la cédula -->
+                <div id="alertCedula" class="alert alert-warning mt-2 d-none" role="alert"></div>
+
+
+                @* alerta y botón para crear cliente cuando la cédula no existe *@
+                @if (ViewBag.Mensaje != null)
+                {
+                    <div class="alert alert-warning mt-2" role="alert">
+                        @ViewBag.Mensaje
+                        <div class="mt-2">
+                            <a class="btn btn-outline-primary btn-sm"
+                               asp-controller="Clientes"
+                               asp-action="Create"
+                               asp-route-cedula="@(Model?.IdDueno)">
+                                crear cliente con esta cédula
+                            </a>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+            @* combo de mascotas del dueño *@
+            <div class="form-group">
+                <label class="control-label">Nombre de la mascota</label>
+                <select class="form-control" id="cboMascota"></select> <!-- el placeholder lo agrega JS -->
+            </div>
+            @* id de la mascota solo lectura (informativo) *@
+            <div class="form-group">
+                <label class="control-label">ID de la mascota</label>
+                <input class="form-control" id="IdMascotaRO" readonly /> <!-- //se muestra el id de la mascota -->
+            </div>
+
+
+            @* campo real que se envía al post (solo lectura) *@
+            <input type="hidden" asp-for="NombreMascota" id="NombreMascota" />
+            <span asp-validation-for="NombreMascota" class="text-danger"></span>
+
+
+            <div class="form-group">
+                <label asp-for="Tipo" class="control-label"></label>
+                <select asp-for="Tipo" class="form-control" id="cboTipo">
+                    <option value="">-- seleccione --</option>
+                    <option value="Consulta" data-incluye="Consulta de mascota" data-precio="15000">Consulta</option>
+                    <option value="Consulta en horario especial" data-incluye="Consulta de mascota después de las 18:00 hrs de lunes a sábado, o domingo o feriado" data-precio="17000">Consulta en horario especial</option>
+                    <option value="Castración de 0-5 kg" data-incluye="Mascota castrada con un peso de 0-5 kg" data-precio="35000">Castración de 0-5 kg</option>
+                    <option value="Castración de 5-10 kg" data-incluye="Mascota castrada con un peso de 5-10 kg" data-precio="45000">Castración de 5-10 kg</option>
+                    <option value="Castración de 10-20 kg" data-incluye="Mascota castrada con un peso de 10-20 kg" data-precio="55000">Castración de 10-20 kg</option>
+                    <option value="Castración de 20-30 kg" data-incluye="Mascota castrada con un peso de 20-30 kg" data-precio="80000">Castración de 20-30 kg</option>
+                    <option value="Castración de 30-50 kg" data-incluye="Mascota castrada con un peso de 30-50 kg" data-precio="100000">Castración de 30-50 kg</option>
+                    <option value="Cirugía menor" data-incluye="Costo por kilo de peso del paciente" data-precio="15000">Cirugía menor</option>
+                    <option value="Cirugía mayor" data-incluye="Costo por kilo de peso del paciente" data-precio="25000">Cirugía mayor</option>
+                    <option value="Gromming completo de mascota pequeña" data-incluye="Gromming completo de mascota pequeña" data-precio="15000">Gromming completo de mascota pequeña</option>
+                    <option value="Gromming completo de mascota mediana" data-incluye="Gromming completo de mascota mediana" data-precio="20000">Gromming completo de mascota mediana</option>
+                    <option value="Gromming completo de mascota grande" data-incluye="Gromming completo de mascota grande" data-precio="25000">Gromming completo de mascota grande</option>
+                    <option value="Gromming completo de mascota extra grande" data-incluye="Gromming completo de mascota extra grande" data-precio="35000">Gromming completo de mascota extra grande</option>
+                    <option value="Vacunación" data-incluye="Vacuna antirrábica anual de mascota" data-precio="40000">Vacunación</option>
+                </select>
+
+                <span asp-validation-for="Tipo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Incluye" class="control-label"></label>
+                <input asp-for="Incluye" class="form-control" id="txtIncluye" readonly />
+                <span asp-validation-for="Incluye" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Precio" class="control-label"></label>
+                <input asp-for="Precio" class="form-control" id="txtPrecio" readonly />
+                <span asp-validation-for="Precio" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Estado" class="control-label"></label>
+                <select asp-for="Estado" class="form-control">
+                    <option>En proceso</option>
+                    <option>Facturado</option>
+                    <option>Agendado</option>
+                </select>
+
+                <span asp-validation-for="Estado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaProgramada" class="control-label"></label>
+                <input asp-for="FechaProgramada" class="form-control" type="date" /> <!-- captura fecha de cita -->
+                <span asp-validation-for="FechaProgramada" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Guardar registro" class="btn btn-primary" id="btnGuardar" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    @* script para llenar incluye y precio automaticamente *@
+    <script>
+        //referencias a controles
+        const cboTipo = document.getElementById('cboTipo'); //combo de tipo de procedimiento
+        const txtIncluye = document.getElementById('txtIncluye'); //incluye solo lectura
+        const txtPrecio = document.getElementById('txtPrecio'); //precio base solo lectura
+
+        //al cambiar tipo llenar incluye y precio
+        function llenarDesdeTipo() {
+            if (!cboTipo) return;
+            const opt = cboTipo.options[cboTipo.selectedIndex];
+            txtIncluye.value = opt?.getAttribute('data-incluye') || '';
+            txtPrecio.value = opt?.getAttribute('data-precio') || '';
+        }
+
+        //escucha cambios del combo
+        cboTipo.addEventListener('change', llenarDesdeTipo);
+
+        //llenar al cargar la pagina
+        llenarDesdeTipo();
+    </script>
+
+    <script>
+        //referencias a controles
+        const txtCedula      = document.getElementById('IdDueno');        //campo cédula del dueño
+        const cboMascota     = document.getElementById('cboMascota');     //combo de mascotas
+        const txtNombreMascota = document.getElementById('NombreMascota'); //input readonly
+        const txtIdMascotaRO = document.getElementById('IdMascotaRO');     //muestra id de la mascota seleccionada
+        const btnGuardar     = document.getElementById('btnGuardar');      //botón guardar
+        const alertCedula    = document.getElementById('alertCedula');     //alerta debajo de la cédula
+        const urlCrearClienteBase = '@Url.Action("Create", "Clientes")';   //url base crear cliente
+        const urlCrearMascotaBase = '@Url.Action("Create", "Mascotas")';   //url base crear mascota
+
+
+        //muestra/oculta alerta
+               function setAlerta(mensajeHtml) {
+            if (!mensajeHtml) {
+                alertCedula.classList.add('d-none'); //oculta
+                alertCedula.innerHTML = '';
+            } else {
+                alertCedula.classList.remove('d-none'); //muestra
+                alertCedula.innerHTML = mensajeHtml;   //acepta html (para el <a>)
+            }
+        }
+
+
+        // habilita/deshabilita guardar
+        function setGuardar(enabled) {
+            btnGuardar.disabled = !enabled; //true => habilita, false => deshabilita
+        }
+
+        // limpia combo e inputs dependientes
+        function limpiarMascotas() {
+            cboMascota.innerHTML = '';
+            cboMascota.appendChild(new Option('-- seleccione --', ''));
+            txtNombreMascota.value = '';
+            if (txtIdMascotaRO) txtIdMascotaRO.value = '';
+        }
+
+        // carga mascotas del dueño (usa tu endpoint ya existente en MascotasController)
+        async function cargarMascotasPorCedula(ced) {
+            limpiarMascotas(); //siempre limpia antes de llenar
+            const urlMasc = '@Url.Action("ListaPorDueno", "Mascotas")' + '?cedula=' + encodeURIComponent(ced);
+            const resp = await fetch(urlMasc, { method: 'GET' });
+            if (!resp.ok) return [];
+            const lista = await resp.json();
+            lista.forEach(m => {
+                const opt = new Option(m.nombre, m.nombre); //value=nombre, text=nombre
+                opt.dataset.id = m.id;                      //id disponible en dataset
+                cboMascota.appendChild(opt);
+            });
+            return lista;
+        }
+
+        // valida cédula y según el caso: muestra alerta, deshabilita guardar, o llena mascotas
+        async function validarCedulaYDependencias() {
+            const cedStr = (txtCedula.value || '').trim();
+            // si vacío o no numérico
+            if (cedStr === '' || isNaN(cedStr)) {
+                setAlerta('digita una cédula numérica para continuar');
+                limpiarMascotas();
+                setGuardar(false);
+                return;
+            }
+
+            const ced = parseInt(cedStr, 10);
+
+            // valida existencia del cliente
+            const urlExiste = '@Url.Action("ExisteCliente", "Procedimientos")' + '?cedula=' + encodeURIComponent(ced);
+            try {
+                const r = await fetch(urlExiste, { method: 'GET' });
+                if (!r.ok) {
+                    setAlerta('no se pudo validar la cédula (error del servidor)');
+                    limpiarMascotas();
+                    setGuardar(false);
+                    return;
+                }
+                const data = await r.json();
+                if (!data.existe) {
+                    // no existe cliente
+                            setAlerta(`no existe un cliente con esa cédula.
+                            <div class="mt-2">
+                             <a class="btn btn-outline-primary btn-sm"
+                             href="${urlCrearClienteBase}?cedula=${encodeURIComponent(ced)}">
+                             crear cliente con esta cédula
+                              </a>
+                             </div>`
+                              );
+
+                    limpiarMascotas();
+                    setGuardar(false);
+                    return;
+                }
+
+                // existe cliente: limpia alerta
+                setAlerta('');
+
+                // 2carga mascotas
+                const mascotas = await cargarMascotasPorCedula(ced);
+                if (!mascotas || mascotas.length === 0) {
+                    // cliente sin mascotas
+                            setAlerta(`este cliente no tiene mascotas registradas.
+                            <div class="mt-2">
+                          <a class="btn btn-outline-secondary btn-sm"
+                           href="${urlCrearMascotaBase}?cedula=${encodeURIComponent(ced)}">
+                            registrar mascota para esta cédula
+                           </a>
+                          </div>`
+                               );
+                            // sin mascotas no se puede elegir NombreMascota = no deja guardar
+                    setGuardar(false);
+                } else {
+                    // hay mascotas: habilita guardar (aunque exigimos selección)
+                    setGuardar(true);
+                }
+
+            } catch {
+                setAlerta('no se pudo validar la cédula (conexión fallida)');
+                limpiarMascotas();
+                setGuardar(false);
+            }
+        }
+
+        //cuando cambia la cédula, validamos de inmediato
+        txtCedula.addEventListener('blur', validarCedulaYDependencias);
+
+        //cuando el combo cambia, copiamos el nombre y el id seleccionados
+        cboMascota.addEventListener('change', function () {
+            const opt = cboMascota.options[cboMascota.selectedIndex];
+            txtNombreMascota.value = opt?.value || '';
+            if (txtIdMascotaRO) txtIdMascotaRO.value = opt?.dataset.id || '';
+
+            //si no eligió mascota, no deja guardar
+            setGuardar(!!txtNombreMascota.value);
+        });
+
+        // al cargar la página: estado inicial
+        setGuardar(false);   //hasta validar cédula/mascota
+        limpiarMascotas();
+        cboMascota.selectedIndex = 0;
+    </script>
+
+
+}
+

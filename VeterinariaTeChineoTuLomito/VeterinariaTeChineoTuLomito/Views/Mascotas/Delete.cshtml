@@ -1,0 +1,93 @@
+﻿@model VeterinariaTeChineoTuLomito.Models.Mascota
+
+@{
+    ViewData["Title"] = "Delete";
+    var cr = new System.Globalization.CultureInfo("es-CR");
+}
+
+
+<h1>Borrar</h1>
+
+<h3>¿Estas seguro de que deseas eliminar esto?</h3>
+<div>
+    <h4>Mascota</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.CedulaDueno)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CedulaDueno)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.NombreMascota)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NombreMascota)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Especie)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Especie)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Raza)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Raza)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Edad)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Edad)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Color)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Color)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.UltimaFechaAtencion)
+        </dt>
+        <dd class = "col-sm-10">
+            @(Model.UltimaFechaAtencion.HasValue
+                        ? Model.UltimaFechaAtencion.Value.ToString("dd MMM yyyy", cr)
+                        : "—")
+        </dd>
+        
+        @* muestra el nombre completo del dueño obtenido desde el objeto cliente *@
+        
+        <dt class="col-sm-2">nombre del dueño</dt>
+        <dd class="col-sm-10">
+            @(ViewBag.Cliente != null ? ViewBag.Cliente.NombreCompleto : "—")
+        </dd>
+
+       
+        @* muestra el teléfono del dueño obtenido desde el objeto cliente *@
+        
+        <dt class="col-sm-2">teléfono del dueño</dt>
+        <dd class="col-sm-10">
+            @(ViewBag.Cliente != null ? ViewBag.Cliente.Telefono : "—")
+        </dd>
+
+        
+        @* muestra la preferencia de contacto del dueño (llamada o whatsapp) *@
+        
+        <dt class="col-sm-2">preferencia de contacto</dt>
+        <dd class="col-sm-10">
+            @(ViewBag.Cliente != null ? ViewBag.Cliente.PreferenciaContacto : "—")
+        </dd>
+
+    </dl>
+
+    <form asp-action="Delete" asp-route-id="@Model.IdMascota">
+        <input type="hidden" asp-for="IdMascota" />
+
+        <input type="submit" value="Borrar" class="btn btn-danger" /> |
+        <a asp-action="Index">Volver al listado</a>
+    </form>
+
+</div>
